@@ -1,0 +1,10 @@
+<!--定义Mapper映射文件的约束和基本结构-->
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhang.mapper.LoginMapper">
+
+    <select id="login" resultType="com.zhang.pojo.Emp">
+        select * from emp where username = #{username} and password = #{password}
+    </select>
+</mapper>

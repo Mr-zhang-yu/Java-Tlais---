@@ -1,0 +1,37 @@
+<!--定义Mapper映射文件的约束和基本结构-->
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhang.mapper.ReportMapper">
+
+    <select id="CountEmpGenderData" resultType="java.util.Map">
+        select if(gender = 1,'男性员工','女性员工') as name,count(*) as value
+        from emp e left join dept d
+            on e.dept_id = d.id
+        group by e.gender
+    </select>
+    <select id="CountEmpJobData" resultType="java.util.Map">
+        select (case when e.job = 1 then '班主任'
+                     when e.job = 2 then '讲师'
+                     when e.job = 3 then '学工主管'
+                     when e.job = 4 then '校验主管'
+                     when e.job = 5 then '咨询师'
+                     else '其他' end) as job,count(*) as data
+        from emp e group by job order by data desc
+    </select>
+    <select id="CountStudentDegreeData" resultType="java.util.Map">
+        select case when degree = 1 then '初中'
+                    when degree = 2 then '高中'
+                    when degree = 3 then '大专'
+                    when degree = 4 then '本科'
+                    when degree = 5 then '硕士'
+                    when degree = 6 then '博士' end as name ,
+            count(*) as value from student group by degree
+    </select>
+    <select id="CountStudentCountData" resultType="java.util.Map">
+        select c.name as name,count(*) as data
+        from clazz c left join student
+            on c.id = student.clazz_id
+        group by c.name
+    </select>
+</mapper>

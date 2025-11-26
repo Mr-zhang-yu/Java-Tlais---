@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: nwe-tlais-management
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/newtlias
+    username: root
+    password: root
+
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+
+#分页插件
+pagehelper:
+  reasonable: true
+  helper-dialect: mysql
+
+#log日志显示数据库事务debug信息
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+
+#阿里云OSS
+aliyun:
+  oss:
+    bucket-name: zhang-java-ai1
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    region: cn-beijing
